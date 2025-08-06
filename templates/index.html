@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Music Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Emotion-Based Music Recommender</h1>  <a href="/results"><button >Open App</button></a>
+        <p>Show your face to get personalized music recommendations based on your mood!</p>
+        
+        <div class="camera-container">
+            <video id="video" width="640" height="480" autoplay></video>
+            <canvas id="canvas" width="640" height="480"></canvas>
+        </div>
+        
+        <div class="controls">
+            <button id="capture-btn">Capture & Analyze</button>
+            <button id="retry-btn" style="display: none;">Try Again</button>
+        </div>
+        
+        <div id="results" style="display: none;">
+            <h2>We detected you're feeling: <span id="emotion-result"></span></h2>
+            <div class="image-container">
+                <img id="processed-image" src="" alt="Processed Image">
+            </div>
+            <a id="playlist-link" href="#" target="_blank" class="playlist-btn">
+                Listen to your recommended playlist
+            </a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

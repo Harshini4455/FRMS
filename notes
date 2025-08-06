@@ -1,0 +1,7 @@
+py -3.10 -m venv tfenv
+cd tfenv
+.\Scripts\activate
+pip install --upgrade pip
+pip install tensorflow keras
+
+python app.py
